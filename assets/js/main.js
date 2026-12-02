@@ -303,11 +303,28 @@ document.addEventListener('DOMContentLoaded', () => {
         desc: 'Paket distribusi macOS (.dmg) untuk VISIONA Personal sedang dalam tahap persiapan dan belum tersedia untuk diunduh.'
       },
       clinicWin: {
-        title: 'VISIONA Clinic untuk Windows',
-        fileName: '',
-        fileSizeText: 'Dalam Persiapan',
-        isLocalReady: false,
-        desc: 'Paket distribusi VISIONA Clinic untuk lingkungan klinik pada sistem operasi Windows sedang dalam tahap persiapan dan belum dipublikasikan untuk diunduh secara umum.'
+        title: 'Unduh VISIONA Clinic',
+        releaseTag: 'Visiona-Clinic',
+        fileName: 'VISIONA-Clinic-Setup.exe',
+        fileSizeText: 'Tersedia (Installer Windows)',
+        isLocalReady: true,
+        desc: 'Paket installer mandiri (NSIS) VISIONA Clinic untuk Windows 10/11 tersedia melalui GitHub Releases resmi.'
+      },
+      clinicWinSetup: {
+        title: 'Unduh VISIONA Clinic',
+        releaseTag: 'Visiona-Clinic',
+        fileName: 'VISIONA-Clinic-Setup.exe',
+        fileSizeText: 'Tersedia (Installer Windows)',
+        isLocalReady: true,
+        desc: 'Paket installer mandiri (NSIS) VISIONA Clinic untuk Windows 10/11 tersedia melalui GitHub Releases resmi.'
+      },
+      clinicWinPortable: {
+        title: 'Unduh VISIONA Clinic Portable',
+        releaseTag: 'Visiona-Clinic',
+        fileName: 'VISIONA-Clinic-Portable.exe',
+        fileSizeText: 'Tersedia (Portable Windows)',
+        isLocalReady: true,
+        desc: 'Aplikasi portabel mandiri VISIONA Clinic untuk Windows 10/11 (tanpa instalasi) tersedia melalui GitHub Releases resmi.'
       },
       clinicMac: {
         title: 'VISIONA Clinic untuk macOS',
@@ -320,7 +337,8 @@ document.addEventListener('DOMContentLoaded', () => {
     getReleaseUrl(platformKey) {
       const cfg = this.platforms[platformKey];
       if (!cfg || !cfg.isLocalReady || !this.isPublished) return null;
-      return `https://github.com/${this.githubOwner}/${this.githubRepo}/releases/download/${this.releaseTag}/${cfg.fileName}`;
+      const tag = cfg.releaseTag || this.releaseTag;
+      return `https://github.com/${this.githubOwner}/${this.githubRepo}/releases/download/${tag}/${cfg.fileName}`;
     }
   };
 
