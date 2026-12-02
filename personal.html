@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISIONA Personal, Skrining Kesehatan Mata Mandiri</title>
+  <meta name="description" content="VISIONA Personal adalah aplikasi desktop skrining mata mandiri untuk membantu individu mengenali fungsi penglihatan, memahami hasil skrining, serta memantau riwayat pemeriksaan pribadi.">
+  <meta name="author" content="Zakky Mubaraq, Xodetech">
+
+  <!-- Favicon Assets -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Multi-Page Editorial Design System -->
+  <link rel="stylesheet" href="assets/css/visiona-editorial.css">
+
+  <!-- Scoped Personal Page Refinements: Post-Label Spacing & Smooth Card Transitions -->
+  <style>
+    .page-personal .hero-editorial-section {
+      padding-top: 3.75rem;
+      padding-bottom: 4.75rem;
+    }
+
+    .page-personal .hero-editorial-grid {
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-personal .manifesto-section,
+    .page-personal .features-section,
+    .page-personal .steps-section,
+    .page-personal .privacy-section,
+    .page-personal .download-section {
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+    }
+
+    .page-personal .manifesto-grid {
+      margin-bottom: 3.75rem;
+    }
+
+    .page-personal .section-editorial-header {
+      margin-bottom: 3.25rem;
+    }
+
+    .page-personal .section-intro-centered {
+      margin-bottom: 3.25rem;
+    }
+
+    .page-personal .feature-clean-card {
+      padding: 2rem;
+    }
+
+    /* Smooth border, outline ring & elevation interpolation without snapping or lag across adjacent cards */
+    .page-personal .feature-clean-card,
+    .page-personal .download-platform-card {
+      box-shadow: 0 22px 44px -18px rgba(85, 72, 232, 0), 0 0 0 1px rgba(220, 215, 254, 0);
+      will-change: transform, border-color, box-shadow;
+    }
+
+    html.js-reveal-ready .page-personal .feature-clean-card.is-revealed,
+    html.js-reveal-ready .page-personal .download-platform-card.is-revealed {
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-personal .feature-clean-card.is-hover-ready,
+    html.js-reveal-ready .page-personal .download-platform-card.is-hover-ready {
+      transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-personal .step-item-card.is-revealed {
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-top-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-personal .step-item-card.is-hover-ready {
+      transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        border-top-color 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    .page-personal .dark-point-item {
+      transition:
+        background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .page-personal .feature-clean-card:hover,
+      .page-personal .feature-clean-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--color-primary-border);
+        box-shadow: 0 26px 52px -16px rgba(85, 72, 232, 0.10), 0 0 0 1px rgba(220, 215, 254, 0.85);
+        transition-delay: 0ms;
+      }
+
+      .page-personal .dark-point-item:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(165, 180, 252, 0.28);
+        transform: translateY(-2px);
+      }
+
+      .page-personal .step-item-card:hover {
+        border-top-color: var(--color-primary);
+        transform: translateY(-2px);
+        transition-delay: 0ms;
+      }
+
+      .page-personal .download-platform-card:hover,
+      .page-personal .download-platform-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--color-primary-border);
+        box-shadow: 0 28px 56px -16px rgba(85, 72, 232, 0.10), 0 0 0 1px rgba(220, 215, 254, 0.85);
+        transition-delay: 0ms;
+      }
+    }
+
+    @media (hover: none) {
+      .page-personal .feature-clean-card:hover,
+      .page-personal .dark-point-item:hover,
+      .page-personal .step-item-card:hover,
+      .page-personal .download-platform-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-personal .hero-editorial-section {
+        padding-top: 2.75rem;
+        padding-bottom: 4rem;
+      }
+      .page-personal .manifesto-section,
+      .page-personal .features-section,
+      .page-personal .steps-section,
+      .page-personal .privacy-section,
+      .page-personal .download-section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-personal .feature-clean-card,
+      .page-personal .dark-point-item,
+      .page-personal .step-item-card,
+      .page-personal .download-platform-card {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="page-personal">
+
+  <!-- ========================================================================
+       SHARED NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="nav-brand" aria-label="VISIONA Beranda">
+        <img src="assets/images/visiona-logo-dark.png" alt="VISIONA Logo" class="nav-brand-logo">
+        <span class="brand-title">VISIONA</span>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="index.html#tentang" class="nav-link">Tentang VISIONA</a>
+        <a href="index.html#perjalanan" class="nav-link">Perjalanan</a>
+        <a href="index.html#visi-misi" class="nav-link">Visi &amp; Misi</a>
+
+        <div id="nav-apps-dropdown" class="nav-dropdown">
+          <button type="button" id="nav-apps-trigger" class="nav-link nav-dropdown-trigger is-active" aria-expanded="false" aria-controls="nav-apps-panel">
+            <span>Aplikasi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="nav-apps-panel" class="nav-dropdown-panel" role="menu" aria-label="Edisi Aplikasi VISIONA">
+            <a href="personal.html" class="nav-dropdown-item is-active" role="menuitem" aria-current="page">
+              <span class="nav-dropdown-title">
+                <span>VISIONA Personal</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="nav-dropdown-desc">Skrining mata mandiri untuk kebutuhan individu.</span>
+            </a>
+            <a href="clinic.html" class="nav-dropdown-item" role="menuitem">
+              <span class="nav-dropdown-title">
+                <span>VISIONA Clinic</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="nav-dropdown-desc">Skrining dan pengelolaan pemeriksaan pasien di klinik.</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#unduh-personal" class="btn-pill btn-pill-primary">
+          <span>Unduh Personal</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        </a>
+      </div>
+
+      <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-transition-stage">
+    <!-- ======================================================================
+         SECTION 1 — HERO PERSONAL
+         ====================================================================== -->
+    <section id="personal-hero" class="hero-editorial-section">
+      <div class="container">
+        <div class="hero-editorial-grid">
+          <div class="hero-editorial-main">
+            <h1 class="hero-headline">
+              Understand Your Vision.<br>
+              <span class="text-purple">Take the First Step.</span>
+            </h1>
+          </div>
+
+          <div class="hero-editorial-aside">
+            <p class="hero-desc">
+              Aplikasi skrining mata mandiri yang membantu individu mengenali fungsi penglihatan, memahami hasil skrining, serta memantau riwayat pemeriksaan secara praktis melalui komputer desktop.
+            </p>
+
+            <div class="hero-actions-row">
+              <a href="#unduh-personal" class="btn-pill btn-pill-primary">
+                <span>Unduh untuk Windows</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              </a>
+              <a href="#fitur-personal" class="btn-pill btn-pill-secondary">
+                <span>Jelajahi Fitur</span>
+              </a>
+            </div>
+
+            <div class="hero-disclaimer-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Skrining mandiri tanpa keterlibatan dokter untuk mengenali fungsi penglihatan. Bukan alat diagnosis medis.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grand-canvas">
+          <div class="desktop-grand-window">
+            <div class="window-titlebar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="window-dot dot-red"></span>
+                <span class="window-dot dot-yellow"></span>
+                <span class="window-dot dot-green"></span>
+              </div>
+              <div class="window-title">VISIONA Personal, Dashboard Individu</div>
+              <div style="width: 48px;" aria-hidden="true"></div>
+            </div>
+            <div class="window-body">
+              <img src="assets/images/dashboard-visiona.png" alt="Tampilan Dashboard utama aplikasi desktop VISIONA Personal" class="window-img" loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — TENTANG PERSONAL
+         ====================================================================== -->
+    <section id="tentang-personal" class="manifesto-section bg-soft">
+      <div class="container">
+        <div class="manifesto-grid reveal-on-scroll">
+          <div>
+            <h2 class="manifesto-kicker">
+              Pemantauan Penglihatan Mandiri dari Kenyamanan Perangkat Pribadi
+            </h2>
+          </div>
+
+          <div class="manifesto-body">
+            <p>
+              VISIONA Personal dirancang khusus bagi pengguna individu yang ingin memahami kondisi fungsi penglihatannya secara teratur tanpa memerlukan prosedur administrasi klinik.
+            </p>
+            <p class="text-faded">
+              Melalui panduan persiapan jarak pandang, pencahayaan layar, dan tahapan uji yang jelas, setiap pengguna dapat melakukan evaluasi awal secara mandiri, membaca ringkasan hasil yang mudah dipahami, dan menyimpan arsip pemeriksaannya sebagai catatan pribadi.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-pillars-row" data-reveal-stagger>
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Apa Itu VISIONA Personal</h3>
+            <p>Aplikasi desktop skrining mata mandiri yang menggabungkan modul uji penglihatan fungsional, ringkasan hasil, riwayat pribadi, dan edukasi kesehatan mata.</p>
+          </div>
+
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Siapa yang Dapat Menggunakan</h3>
+            <p>Individu dewasa, pelajar, maupun pekerja layar komputer yang ingin memantau kenyamanan visual dan mengenali perubahan fungsi penglihatan lebih dini.</p>
+          </div>
+
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Bagaimana Membantu Skrining</h3>
+            <p>Menyajikan instruksi persiapan terstruktur sebelum tes dimulai serta klasifikasi ringkas hasil skrining untuk membantu keputusan berkonsultasi ke dokter mata.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — FITUR PERSONAL
+         ====================================================================== -->
+    <section id="fitur-personal" class="features-section" style="background-color: var(--color-bg-body);">
+      <div class="container">
+        <div class="section-editorial-header reveal-on-scroll">
+          <div>
+            <h2>Fitur Aplikasi VISIONA Personal</h2>
+          </div>
+          <p>
+            Setiap menu pada VISIONA Personal difokuskan untuk kenyamanan skrining individu, dokumentasi pribadi, serta pemahaman hasil yang jelas.
+          </p>
+        </div>
+
+        <div class="features-card-grid" data-reveal-stagger>
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Dashboard</h3>
+            <p>Menampilkan total pemeriksaan selesai, pemeriksaan terakhir, cakupan modul yang telah dijelajahi, grafik aktivitas 30 hari, serta pengingat ergonomis 20-20-20.</p>
+          </article>
+
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Pemeriksaan Mata</h3>
+            <p>Menyediakan delapan modul skrining mandiri: Kuesioner Gejala &amp; Deteksi Bahaya, Ketajaman Penglihatan, Penglihatan Warna, Astigmatisme, Sensitivitas Kontras, Lapang Pandang, Penglihatan Jarak Dekat, dan Kisi Amsler.</p>
+          </article>
+
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Riwayat Pemeriksaan</h3>
+            <p>Menyimpan seluruh catatan skrining terdahulu secara kronologis agar pengguna dapat memantau hasil pemeriksaan pribadi dari waktu ke waktu.</p>
+          </article>
+
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Edukasi Kesehatan Mata</h3>
+            <p>Pusat informasi kesehatan penglihatan yang membantu pengguna memahami arti hasil skrining awal, kelelahan mata digital, dan kapan perlu pemeriksaan medis langsung.</p>
+          </article>
+
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Profil Pengguna</h3>
+            <p>Pengelolaan profil pengguna mandiri, nama tampilan, serta identitas akun lokal yang terhubung dengan catatan riwayat skrining pengguna.</p>
+          </article>
+
+          <article class="feature-clean-card reveal-on-scroll">
+            <h3>Pengaturan</h3>
+            <p>Penyesuaian bahasa antarmuka (Indonesia / English), skala keterbacaan teks, pengurangan gerak animasi, dan preferensi instruksi persiapan sebelum tes.</p>
+          </article>
+        </div>
+
+        <!-- Dark Highlight Card for Symptom & Red Flag Questionnaire -->
+        <article class="grand-dark-card reveal-on-scroll" style="margin-top: 3.5rem;">
+          <div class="dark-card-grid">
+            <div class="dark-card-intro">
+              <h3>Kuesioner Gejala dan Deteksi Bahaya</h3>
+              <p>
+                Evaluasi awal terstruktur sebelum pengujian visual dilakukan untuk mengenali keluhan subjektif dan mendeteksi tanda bahaya mata yang membutuhkan pemeriksaan medis segera.
+              </p>
+            </div>
+
+            <div class="dark-card-points">
+              <div class="dark-point-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="dark-point-content">
+                  <strong>Penapisan Penurunan Penglihatan</strong>
+                  <span>Membedakan gejala penurunan tajam penglihatan yang berlangsung mendadak maupun bertahap.</span>
+                </div>
+              </div>
+              <div class="dark-point-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="dark-point-content">
+                  <strong>Peringatan Tanda Bahaya Akut</strong>
+                  <span>Mengidentifikasi gejala darurat seperti nyeri mata berat, kilatan cahaya baru, atau bayangan tirai.</span>
+                </div>
+              </div>
+              <div class="dark-point-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <div class="dark-point-content">
+                  <strong>Arahan Keselamatan Langsung</strong>
+                  <span>Menampilkan peringatan kesehatan mata sebelum tes visual dilanjutkan ketika tanda bahaya terdeteksi.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — CARA KERJA PERSONAL
+         ====================================================================== -->
+    <section id="cara-kerja-personal" class="steps-section bg-soft">
+      <div class="container">
+        <div class="section-editorial-header reveal-on-scroll">
+          <div>
+            <h2>Lima Langkah Penggunaan VISIONA Personal</h2>
+          </div>
+          <p>
+            Alur penggunaan dirancang sederhana agar individu dapat mempersiapkan lingkungan layar dan meninjau hasil skrining tanpa hambatan teknis.
+          </p>
+        </div>
+
+        <div class="steps-grid-row" data-reveal-stagger>
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">01</div>
+            <h3>Instal Aplikasi</h3>
+            <p>Unduh paket resmi Windows Installer atau Portable dari tautan rilis VISIONA Personal dan pasang pada komputer Anda.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">02</div>
+            <h3>Buka &amp; Siapkan Profil</h3>
+            <p>Masuk menggunakan akun lokal VISIONA Personal dan selesaikan pengaturan awal serta profil pengguna.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">03</div>
+            <h3>Ikuti Tahapan Skrining</h3>
+            <p>Pilih modul pemeriksaan di Pusat Pemeriksaan Mata, ikuti instruksi pencahayaan serta jarak layar, lalu selesaikan pengujian.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">04</div>
+            <h3>Tinjau Hasil Skrining</h3>
+            <p>Baca klasifikasi hasil skrining awal beserta rekomendasi tindak lanjut yang ditampilkan secara langsung setelah tes selesai.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">05</div>
+            <h3>Pantau Riwayat</h3>
+            <p>Tinjau catatan skrining sebelumnya dan grafik aktivitas 30 hari melalui Dashboard serta halaman Riwayat Pemeriksaan.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — PRIVASI DAN BATASAN
+         ====================================================================== -->
+    <section id="privasi-personal" class="privacy-section">
+      <div class="container">
+        <div class="privacy-editorial-card reveal-on-scroll">
+          <div class="privacy-col-narrative">
+            <h2>Data Tetap Lokal di Perangkat Anda</h2>
+            <p>
+              VISIONA Personal menyimpan akun pengguna dan riwayat skrining secara lokal di komputer pengguna menggunakan database aplikasi terisolasi, bukan sebagai rekam medis publik.
+            </p>
+            <div class="privacy-action-links">
+              <a href="privacy.html" class="btn-pill btn-pill-primary">
+                <span>Kebijakan Privasi</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="terms.html" class="btn-pill btn-pill-secondary">
+                <span>Syarat &amp; Ketentuan</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="privacy-points-stack">
+            <div class="privacy-stack-item">
+              <h3>Penyimpanan Lokal Desktop (SQLite)</h3>
+              <p>Data profil, preferensi, dan catatan skrining mandiri tersimpan lokal pada penyimpanan aplikasi di komputer Anda dan tidak dikirim ke pihak ketiga.</p>
+            </div>
+
+            <div class="privacy-stack-item">
+              <h3>Bukan Diagnosis Medis</h3>
+              <p>Hasil skrining digital tidak menetapkan ada atau tidaknya penyakit mata serta dapat dipengaruhi resolusi layar, kecerahan, jarak pengamatan, dan pencahayaan ruangan.</p>
+            </div>
+
+            <div class="privacy-stack-item">
+              <h3>Tidak Menggantikan Dokter Spesialis Mata</h3>
+              <p>Keluhan yang menetap, hasil skrining yang mengkhawatirkan, maupun gejala darurat wajib diperiksakan langsung kepada dokter spesialis mata (Sp.M) atau optometris.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — DOWNLOAD PERSONAL (Verified Release Links Only)
+         ====================================================================== -->
+    <section id="unduh-personal" class="download-section">
+      <div class="container">
+        <div class="section-intro-centered reveal-on-scroll">
+          <h2>Unduh VISIONA Personal</h2>
+          <p>
+            Paket desktop resmi VISIONA Personal untuk komputer Windows tersedia melalui GitHub Releases. Pilih varian Installer atau Portable sesuai kebutuhan Anda.
+          </p>
+        </div>
+
+        <div class="download-cards-row" data-reveal-stagger>
+          <div class="download-platform-card reveal-on-scroll">
+            <div class="platform-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+            </div>
+            <h3>Windows</h3>
+            <div class="platform-arch-tag">Windows 10 / 11 (64-bit)</div>
+            <p>
+              Tersedia dalam dua paket resmi: Installer NSIS untuk pemasangan standar pada komputer dan Portable untuk dijalankan langsung tanpa instalasi.
+            </p>
+            <div class="download-action-group">
+              <a href="https://github.com/Chaxyzzz/Visiona/releases/download/Visiona/VISIONA-Setup.exe" class="btn-pill btn-pill-primary download-action-btn" id="btn-download-setup" data-platform="winSetup" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Unduh VISIONA-Setup.exe</span>
+              </a>
+              <a href="https://github.com/Chaxyzzz/Visiona/releases/download/Visiona/VISIONA-Portable.exe" class="btn-pill btn-pill-secondary download-action-btn" id="btn-download-portable" data-platform="winPortable" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                <span>Unduh VISIONA-Portable.exe</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="download-platform-card reveal-on-scroll">
+            <div class="platform-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 1.01-2.85-.9.04-1.99.6-2.61 1.34-.58.65-1.09 1.71-1.05 2.74 1 .08 2.03-.48 2.65-1.23z"/></svg>
+            </div>
+            <h3>macOS</h3>
+            <div class="platform-arch-tag">Intel &amp; Apple Silicon</div>
+            <p>
+              Paket distribusi macOS (.dmg) untuk VISIONA Personal sedang dalam tahap persiapan sebelum dipublikasikan secara resmi.
+            </p>
+            <div class="download-action-group">
+              <button type="button" class="btn-pill-status download-action-btn" id="btn-status-mac" data-platform="macDmg">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Dalam Persiapan</span>
+              </button>
+              <span class="platform-status-subtext">Belum tersedia tautan unduhan publik untuk macOS saat ini.</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="download-notice-editorial">
+          Tautan di atas khusus untuk edisi <strong>VISIONA Personal</strong>. Jika Anda mencari informasi sistem skrining klinik, kunjungi halaman <a href="clinic.html" style="color: var(--color-primary); font-weight: 600;">VISIONA Clinic</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-title">
+            <img src="assets/images/visiona-logo-dark.png" alt="VISIONA Logo" style="width: 24px; height: 24px; object-fit: contain;">
+            <span>VISIONA</span>
+          </div>
+          <p class="footer-desc-text">
+            Vision Assessment &amp; Eye Health Screening System untuk edukasi dan skrining penglihatan pada lingkungan individu maupun klinik.
+          </p>
+          <p class="footer-creator-note">
+            Developed by <strong>Xodetech</strong> &middot; Creator: <strong>Zakky Mubaraq</strong>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Halaman Utama</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Beranda VISIONA</a></li>
+            <li><a href="index.html#tentang">Tentang VISIONA</a></li>
+            <li><a href="index.html#perjalanan">Asal Usul &amp; Perjalanan</a></li>
+            <li><a href="index.html#visi-misi">Visi &amp; Misi</a></li>
+            <li><a href="index.html#filosofi">Filosofi &amp; Identitas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Aplikasi</h4>
+          <ul class="footer-links-list">
+            <li><a href="personal.html" class="is-active">VISIONA Personal</a></li>
+            <li><a href="clinic.html">VISIONA Clinic</a></li>
+            <li><a href="#unduh-personal">Unduh Personal</a></li>
+            <li><a href="clinic.html#unduh-clinic">Status Rilis Clinic</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hukum &amp; Privasi</h4>
+          <ul class="footer-links-list">
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>
+          &copy; <span id="current-year">2026</span> <strong>VISIONA</strong>, Xodetech. Seluruh hak cipta dilindungi undang-undang.
+        </div>
+        <div>
+          Skrining digital tidak menggantikan pemeriksaan profesional oleh dokter spesialis mata.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Status Information Modal -->
+  <div id="download-modal" class="download-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="download-modal-card">
+      <div class="modal-badge-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      </div>
+      <h3 id="modal-title" class="modal-card-title">Status Distribusi VISIONA</h3>
+      <span class="modal-filename-tag" id="modal-filename-tag"></span>
+      <div class="modal-status-grid">
+        <div class="modal-status-row">
+          <span class="modal-status-label">Status Ketersediaan:</span>
+          <span class="modal-status-val text-muted" id="modal-local-status">Dalam Persiapan</span>
+        </div>
+        <div class="modal-status-row">
+          <span class="modal-status-label">Distribusi Publik:</span>
+          <span class="modal-status-val text-pending" id="modal-online-status">Dalam Persiapan</span>
+        </div>
+      </div>
+      <p id="modal-desc" class="modal-card-desc">Informasi paket distribusi akan tampil di sini.</p>
+      <button type="button" id="modal-close-btn" class="btn-pill btn-pill-primary" style="width: 100%; justify-content: center;">
+        <span>Mengerti</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Clear initial stagger delay on cards once reveal settles so hover across cards responds with zero lag
+    document.addEventListener('DOMContentLoaded', () => {
+      const hoverCards = document.querySelectorAll('.page-personal .feature-clean-card, .page-personal .step-item-card, .page-personal .download-platform-card');
+      const settleCard = (card) => {
+        if (card.classList.contains('is-hover-ready')) return;
+        card.style.setProperty('--reveal-delay', '0ms');
+        card.classList.add('is-hover-ready');
+      };
+
+      const mo = ('MutationObserver' in window)
+        ? new MutationObserver((records) => {
+            records.forEach((rec) => {
+              const card = rec.target;
+              if (card.classList.contains('is-revealed') && !card.classList.contains('is-hover-ready')) {
+                setTimeout(() => settleCard(card), 780);
+              }
+            });
+          })
+        : null;
+
+      hoverCards.forEach((card) => {
+        if (card.classList.contains('is-revealed')) {
+          setTimeout(() => settleCard(card), 780);
+        } else if (mo) {
+          mo.observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+        card.addEventListener('transitionend', (e) => {
+          if (e.target === card && e.propertyName === 'opacity' && card.classList.contains('is-revealed')) {
+            settleCard(card);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VISIONA Clinic, Sistem Skrining &amp; Pengelolaan Pemeriksaan Klinik</title>
+  <meta name="description" content="VISIONA Clinic adalah aplikasi skrining kesehatan mata untuk lingkungan klinik yang mendukung pengelolaan pasien, dokter pemeriksa, rangkaian pemeriksaan tujuh modul, dan dokumentasi hasil skrining.">
+  <meta name="author" content="Zakky Mubaraq, Xodetech">
+
+  <!-- Favicon Assets -->
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared Multi-Page Editorial Design System -->
+  <link rel="stylesheet" href="assets/css/visiona-editorial.css">
+
+  <!-- Scoped Clinic Page Refinements: Post-Removal Spacing & Smooth Box/Border Transitions -->
+  <style>
+    .page-clinic .hero-editorial-section {
+      padding-top: 3.75rem;
+      padding-bottom: 4.75rem;
+    }
+
+    .page-clinic .hero-editorial-grid {
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+
+    .page-clinic .manifesto-section,
+    .page-clinic .roles-section,
+    .page-clinic .steps-section,
+    .page-clinic .privacy-section,
+    .page-clinic .download-section {
+      padding-top: 5.5rem;
+      padding-bottom: 5.5rem;
+    }
+
+    .page-clinic .features-section {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+
+    .page-clinic .features-section .section-editorial-header {
+      align-items: start;
+      margin-bottom: 0;
+    }
+
+    .page-clinic .manifesto-grid {
+      margin-bottom: 3.75rem;
+    }
+
+    .page-clinic .section-editorial-header {
+      margin-bottom: 3.25rem;
+    }
+
+    .page-clinic .section-intro-centered {
+      margin-bottom: 3.25rem;
+    }
+
+    /* Transparent baseline shadows & GPU hints for flicker-free hover interpolation */
+    .page-clinic .role-access-card,
+    .page-clinic .privacy-editorial-card,
+    .page-clinic .download-platform-card {
+      box-shadow: 0 22px 44px -18px rgba(85, 72, 232, 0), 0 0 0 1px rgba(220, 215, 254, 0);
+      will-change: transform, border-color, box-shadow;
+    }
+
+    html.js-reveal-ready .page-clinic .role-access-card.is-revealed,
+    html.js-reveal-ready .page-clinic .privacy-editorial-card.is-revealed,
+    html.js-reveal-ready .page-clinic .download-platform-card.is-revealed {
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-clinic .role-access-card.is-hover-ready,
+    html.js-reveal-ready .page-clinic .privacy-editorial-card.is-hover-ready,
+    html.js-reveal-ready .page-clinic .download-platform-card.is-hover-ready {
+      transition:
+        opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-clinic .step-item-card.is-revealed {
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        border-top-color 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    html.js-reveal-ready .page-clinic .step-item-card.is-hover-ready {
+      transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+        border-top-color 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+    }
+
+    .page-clinic .role-boundary-note {
+      transition:
+        border-color 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-clinic .privacy-stack-item {
+      transition: border-left-color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-clinic .modal-status-row {
+      transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .page-clinic .role-access-card:hover,
+      .page-clinic .role-access-card:focus-within {
+        transform: translateY(-4px);
+        background: #ffffff;
+        border-color: var(--color-primary-border);
+        box-shadow: 0 26px 52px -16px rgba(85, 72, 232, 0.10), 0 0 0 1px rgba(220, 215, 254, 0.85);
+        transition-delay: 0ms;
+      }
+
+      .page-clinic .role-access-card:hover .role-boundary-note {
+        border-color: var(--color-primary-border);
+      }
+
+      .page-clinic .step-item-card:hover {
+        border-top-color: var(--color-primary);
+        transform: translateY(-2px);
+        transition-delay: 0ms;
+      }
+
+      .page-clinic .privacy-editorial-card:hover {
+        border-color: var(--color-primary-border);
+        box-shadow: 0 22px 44px -18px rgba(85, 72, 232, 0.08), 0 0 0 1px rgba(220, 215, 254, 0.72);
+      }
+
+      .page-clinic .privacy-stack-item:hover {
+        border-left-color: var(--color-primary);
+      }
+
+      .page-clinic .download-platform-card:hover,
+      .page-clinic .download-platform-card:focus-within {
+        transform: translateY(-4px);
+        border-color: var(--color-primary-border);
+        box-shadow: 0 28px 56px -16px rgba(85, 72, 232, 0.10), 0 0 0 1px rgba(220, 215, 254, 0.85);
+        transition-delay: 0ms;
+      }
+
+      .page-clinic .modal-status-row:hover {
+        border-color: var(--color-primary-border);
+        background-color: #ffffff;
+      }
+    }
+
+    @media (hover: none) {
+      .page-clinic .role-access-card:hover,
+      .page-clinic .step-item-card:hover,
+      .page-clinic .download-platform-card:hover {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-clinic .hero-editorial-section {
+        padding-top: 2.75rem;
+        padding-bottom: 4rem;
+      }
+      .page-clinic .manifesto-section,
+      .page-clinic .roles-section,
+      .page-clinic .steps-section,
+      .page-clinic .privacy-section,
+      .page-clinic .download-section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+      .page-clinic .features-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-clinic .role-access-card,
+      .page-clinic .step-item-card,
+      .page-clinic .privacy-editorial-card,
+      .page-clinic .privacy-stack-item,
+      .page-clinic .role-boundary-note,
+      .page-clinic .download-platform-card,
+      .page-clinic .modal-status-row {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="page-clinic">
+
+  <!-- ========================================================================
+       SHARED NAVBAR
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="nav-brand" aria-label="VISIONA Beranda">
+        <img src="assets/images/visiona-logo-dark.png" alt="VISIONA Logo" class="nav-brand-logo">
+        <span class="brand-title">VISIONA</span>
+      </a>
+
+      <nav id="nav-menu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="index.html#tentang" class="nav-link">Tentang VISIONA</a>
+        <a href="index.html#perjalanan" class="nav-link">Perjalanan</a>
+        <a href="index.html#visi-misi" class="nav-link">Visi &amp; Misi</a>
+
+        <div id="nav-apps-dropdown" class="nav-dropdown">
+          <button type="button" id="nav-apps-trigger" class="nav-link nav-dropdown-trigger is-active" aria-expanded="false" aria-controls="nav-apps-panel">
+            <span>Aplikasi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div id="nav-apps-panel" class="nav-dropdown-panel" role="menu" aria-label="Edisi Aplikasi VISIONA">
+            <a href="personal.html" class="nav-dropdown-item" role="menuitem">
+              <span class="nav-dropdown-title">
+                <span>VISIONA Personal</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="nav-dropdown-desc">Skrining mata mandiri untuk kebutuhan individu.</span>
+            </a>
+            <a href="clinic.html" class="nav-dropdown-item is-active" role="menuitem" aria-current="page">
+              <span class="nav-dropdown-title">
+                <span>VISIONA Clinic</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </span>
+              <span class="nav-dropdown-desc">Skrining dan pengelolaan pemeriksaan pasien di klinik.</span>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#unduh-clinic" class="btn-pill btn-pill-primary">
+          <span>Status Clinic</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </a>
+      </div>
+
+      <button id="mobile-menu-toggle" class="mobile-toggle" aria-label="Buka Menu Navigasi" aria-expanded="false" aria-controls="nav-menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-transition-stage">
+    <!-- ======================================================================
+         SECTION 1 — HERO CLINIC
+         ====================================================================== -->
+    <section id="clinic-hero" class="hero-editorial-section">
+      <div class="container">
+        <div class="hero-editorial-grid">
+          <div class="hero-editorial-main">
+            <h1 class="hero-headline">
+              Structured Screening.<br>
+              <span class="text-purple">Better Clinical Workflow.</span>
+            </h1>
+          </div>
+
+          <div class="hero-editorial-aside">
+            <p class="hero-desc">
+              Aplikasi skrining kesehatan mata yang dirancang untuk mendukung pengelolaan pasien, dokter pemeriksa, proses pemeriksaan tujuh modul, serta dokumentasi hasil skrining di lingkungan klinik.
+            </p>
+
+            <div class="hero-actions-row">
+              <a href="#alur-clinic" class="btn-pill btn-pill-primary">
+                <span>Lihat Alur Pemeriksaan</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              </a>
+              <a href="#unduh-clinic" class="btn-pill btn-pill-secondary">
+                <span>Status Rilis Clinic</span>
+              </a>
+            </div>
+
+            <div class="hero-disclaimer-note">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Sistem pendukung skrining awal dan pengelolaan sesi pemeriksaan di klinik. Bukan rekam medis elektronik rumah sakit (EMR) dan bukan pengganti diagnosis dokter.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-grand-canvas">
+          <div class="desktop-grand-window">
+            <div class="window-titlebar">
+              <div class="window-controls" aria-hidden="true">
+                <span class="window-dot dot-red"></span>
+                <span class="window-dot dot-yellow"></span>
+                <span class="window-dot dot-green"></span>
+              </div>
+              <div class="window-title">VISIONA Clinic, Dashboard Pengawasan Fasilitas (Demo)</div>
+              <div style="width: 48px;" aria-hidden="true"></div>
+            </div>
+            <div class="window-body">
+              <img src="assets/images/dashboard-visiona-clinic.png" alt="Dashboard utama VISIONA Clinic menggunakan data demonstrasi fiktif Klinik Mata Demo" class="window-img" loading="eager">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 2 — TENTANG CLINIC
+         ====================================================================== -->
+    <section id="tentang-clinic" class="manifesto-section bg-soft">
+      <div class="container">
+        <div class="manifesto-grid reveal-on-scroll">
+          <div>
+            <h2 class="manifesto-kicker">
+              Tata Kelola Skrining Mata yang Tertib di Lingkungan Klinik
+            </h2>
+          </div>
+
+          <div class="manifesto-body">
+            <p>
+              VISIONA Clinic dibangun untuk menghadirkan keteraturan alur skrining penglihatan ketika pemeriksaan melibatkan pendaftaran pasien, penugasan dokter pemeriksa, dan dokumentasi hasil per sesi kunjungan.
+            </p>
+            <p class="text-faded">
+              Alih-alih mencampur catatan administrasi dan sesi pemeriksaan, sistem memisahkan peran antara pengelola administrasi klinik dan dokter pemeriksa sehingga setiap pasien menjalani rangkaian evaluasi tujuh modul yang seragam serta terdokumentasi rapi.
+            </p>
+          </div>
+        </div>
+
+        <div class="editorial-pillars-row" data-reveal-stagger>
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Tujuan &amp; Lingkungan</h3>
+            <p>Digunakan pada klinik kesehatan mata atau fasilitas layanan skrining penglihatan yang membutuhkan pendaftaran pasien terpusat dan konsistensi sesi pemeriksaan.</p>
+          </div>
+
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Pengguna Sistem</h3>
+            <p>Dioperasikan oleh peran berwenang di klinik: pengelola akun (Superadmin), <strong>Admin Klinik</strong>, dan <strong>Dokter Pemeriksa</strong> sesuai batas otoritas masing-masing.</p>
+          </div>
+
+          <div class="pillar-col-item reveal-on-scroll">
+            <h3>Manfaat Pengelolaan</h3>
+            <p>Memastikan urutan tujuh modul selesai divalidasi sebelum finalisasi laporan, menjaga snapshot dokter pemeriksa pada laporan historis, dan memudahkan pelacakan riwayat.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 3 — PENGGUNA DAN HAK AKSES
+         ====================================================================== -->
+    <section id="peran-clinic" class="roles-section">
+      <div class="container">
+        <div class="section-editorial-header reveal-on-scroll">
+          <div>
+            <h2>Pembagian Kewenangan Berbasis Peran</h2>
+          </div>
+          <p>
+            Hak akses pada VISIONA Clinic dikontrol secara ketat pada sisi server agar setiap peran hanya mengakses data dan menu sesuai tanggung jawab operasionalnya.
+          </p>
+        </div>
+
+        <div class="roles-pair-grid" data-reveal-stagger>
+          <article class="role-access-card reveal-on-scroll">
+            <h3>Admin Klinik</h3>
+            <p class="role-lead">
+              Bertanggung jawab atas pendaftaran pasien, pengelolaan direktori dokter pemeriksa, pengawasan tata kelola klinik, dan pengaturan akun operasional bersama Superadmin.
+            </p>
+            <ul class="role-perm-list">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mengelola pendaftaran, pembaruan, pengarsipan, dan direktori pasien klinik (<em>Patients</em>).</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mengelola data master <em>Doctors</em> (spesialisasi, SIP, status aktif, dan penerbitan kartu QR dokter).</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mengelola akun Admin Klinik (maksimal kuota sistem), akun Dokter Pemeriksa, serta <em>Settings</em> sistem.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Meninjau ringkasan fasilitas di Dashboard, riwayat pemeriksaan pasien, serta mengunduh laporan PDF/Word.</span>
+              </li>
+            </ul>
+            <div class="role-boundary-note">
+              Seluruh perubahan akun dan master dokter diproteksi oleh middleware otorisasi admin dan validasi anti-CSRF.
+            </div>
+          </article>
+
+          <article class="role-access-card reveal-on-scroll">
+            <h3>Dokter Pemeriksa</h3>
+            <p class="role-lead">
+              Berfokus pada pelaksanaan skrining penglihatan pasien yang ditautkan kepadanya, verifikasi hasil modul, dan peninjauan riwayat sesuai ruang lingkup kewenangan.
+            </p>
+            <ul class="role-perm-list">
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mengakses daftar pasien yang ditugaskan atau didaftarkan dalam cakupan kewenangannya.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Melaksanakan dan memvalidasi rangkaian skrining tujuh modul secara berurutan pada sesi pasien.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Melihat ringkasan hasil akhir pemeriksaan terfinalisasi, riwayat pasien terkait, dan ekspor laporan PDF/Word.</span>
+              </li>
+              <li>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Mendukung autentikasi melalui kredensial lokal maupun pemindaian kartu identitas QR dokter.</span>
+              </li>
+            </ul>
+            <div class="role-boundary-note">
+              Dokter Pemeriksa tidak memiliki akses untuk mengubah master direktori Dokter, Pengelolaan Akun, pengaturan sistem, ataupun menghapus data pasien.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 4 — FITUR CLINIC
+         ====================================================================== -->
+    <section id="fitur-clinic" class="features-section">
+      <div class="container">
+        <div class="section-editorial-header reveal-on-scroll">
+          <div>
+            <h2>Fitur Resmi VISIONA Clinic</h2>
+          </div>
+          <p>
+            VISIONA Clinic menyediakan delapan area fungsional utama yang terintegrasi dalam ruang kerja klinik, meliputi Dashboard pemantauan fasilitas, direktori Pasien, data master Dokter Pemeriksa beserta kartu QR, rangkaian pemeriksaan penglihatan tujuh modul, serta pusat Riwayat Pemeriksaan lengkap dengan ekspor laporan PDF dan Word. Seluruh proses tersebut dilengkapi katalog Edukasi Kesehatan Mata, Pengelolaan Akun berbasis peran, serta Pengaturan preferensi aplikasi guna menjaga alur layanan klinik tetap tertib dan terukur.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 5 — ALUR PEMERIKSAAN (Actual 5-Step Clinical Workflow)
+         ====================================================================== -->
+    <section id="alur-clinic" class="steps-section">
+      <div class="container">
+        <div class="section-editorial-header reveal-on-scroll">
+          <div>
+            <h2>Tahapan Pemeriksaan Pasien di VISIONA Clinic</h2>
+          </div>
+          <p>
+            Seluruh pemeriksaan pasien mengikuti urutan tervalidasi agar hasil akhir dan ekspor laporan hanya diterbitkan ketika ketujuh modul telah tuntas.
+          </p>
+        </div>
+
+        <div class="steps-grid-row" data-reveal-stagger>
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">01</div>
+            <h3>Admin Mendaftarkan Pasien</h3>
+            <p>Admin Klinik mencatat identitas pasien ke direktori <em>Patients</em> dan menautkannya dengan Dokter Pemeriksa terkait.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">02</div>
+            <h3>Persiapan Pemeriksaan</h3>
+            <p>Sistem membuka halaman persiapan pasien (<em>Ready</em>) yang menampilkan profil pasien, dokter pemeriksa, dan daftar 7 modul.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">03</div>
+            <h3>Skrining Tujuh Modul</h3>
+            <p>Dokter pemeriksa menjalankan Modul 1 hingga Modul 7 secara berurutan dengan gerbang urutan dan validasi data per modul.</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">04</div>
+            <h3>Penyajian Hasil Komprehensif</h3>
+            <p>Setelah Modul 7 selesai, sistem memfinalisasi sesi secara atomik menjadi ringkasan hasil akhir serta dokumen PDF dan Word (.docx).</p>
+          </div>
+
+          <div class="step-item-card reveal-on-scroll">
+            <div class="step-num-display">05</div>
+            <h3>Tinjauan Riwayat</h3>
+            <p>Hasil pemeriksaan tersimpan pada riwayat pasien secara permanen dan dapat ditinjau kembali sesuai hak akses pengguna.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 6 — PRIVASI DAN KEAMANAN (Honest Technical Scope)
+         ====================================================================== -->
+    <section id="privasi-clinic" class="privacy-section">
+      <div class="container">
+        <div class="privacy-editorial-card reveal-on-scroll">
+          <div class="privacy-col-narrative">
+            <h2>Kontrol Akses Terukur Sesuai Implementasi Nyata</h2>
+            <p>
+              VISIONA Clinic menerapkan kontrol akses berbasis sesi lokal dan peran pengguna di dalam lingkungan instalasi klinik. Sistem dirancang secara jujur tanpa klaim berlebihan di luar fitur aktual.
+            </p>
+            <div class="privacy-action-links">
+              <a href="privacy.html" class="btn-pill btn-pill-primary">
+                <span>Kebijakan Privasi</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="terms.html" class="btn-pill btn-pill-secondary">
+                <span>Syarat &amp; Ketentuan</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="privacy-points-stack">
+            <div class="privacy-stack-item">
+              <h3>Isolasi Hak Akses &amp; Autentikasi Akun</h3>
+              <p>Kata sandi pengguna disimpan menggunakan hash kriptografis standar PHP, sesi divalidasi melalui database, dan mutasi data dilindungi token anti-CSRF serta middleware peran.</p>
+            </div>
+
+            <div class="privacy-stack-item">
+              <h3>Lingkup Data &amp; Kartu QR Dokter</h3>
+              <p>Dokter Pemeriksa dibatasi aksesnya pada pasien yang ditautkan atau didaftarkan olehnya, serta dapat masuk menggunakan kartu QR dokter yang diterbitkan administrator.</p>
+            </div>
+
+            <div class="privacy-stack-item">
+              <h3>Transparansi Batasan Sistem</h3>
+              <p>VISIONA Clinic menyimpan data pada database instalasi lokal klinik (MySQL atau SQLite), dan tidak menyediakan sinkronisasi cloud, integrasi rekam medis elektronik (EMR) rumah sakit, maupun sertifikasi medis eksternal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 7 — DOWNLOAD CLINIC (Honest Coming Soon Status)
+         ====================================================================== -->
+    <section id="unduh-clinic" class="download-section">
+      <div class="container">
+        <div class="section-intro-centered reveal-on-scroll">
+          <h2>Ketersediaan Paket VISIONA Clinic</h2>
+          <p>
+            Paket distribusi publik untuk edisi VISIONA Clinic saat ini masih dalam tahap persiapan dan belum dipublikasikan untuk diunduh secara umum.
+          </p>
+        </div>
+
+        <div class="download-cards-row" data-reveal-stagger>
+          <div class="download-platform-card reveal-on-scroll">
+            <div class="platform-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+            </div>
+            <h3>Windows (Clinic Edition)</h3>
+            <div class="platform-arch-tag">Windows 10 / 11 (64-bit)</div>
+            <p>
+              Installer resmi khusus VISIONA Clinic untuk perangkat kerja klinik sedang disiapkan dan tidak menggunakan paket aplikasi Personal.
+            </p>
+            <div class="download-action-group">
+              <button type="button" class="btn-pill-status download-action-btn" id="btn-status-clinic-win" data-platform="clinicWin">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Dalam Persiapan</span>
+              </button>
+              <span class="platform-status-subtext">Coming Soon, paket rilis publik untuk klinik belum tersedia.</span>
+            </div>
+          </div>
+
+          <div class="download-platform-card reveal-on-scroll">
+            <div class="platform-icon-wrap">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.38c.62-.75 1.04-1.8 1.01-2.85-.9.04-1.99.6-2.61 1.34-.58.65-1.09 1.71-1.05 2.74 1 .08 2.03-.48 2.65-1.23z"/></svg>
+            </div>
+            <h3>macOS (Clinic Edition)</h3>
+            <div class="platform-arch-tag">Intel &amp; Apple Silicon</div>
+            <p>
+              Paket distribusi macOS (.dmg) untuk lingkungan klinik berada pada tahap persiapan bersama jadwal rilis resmi edisi Clinic.
+            </p>
+            <div class="download-action-group">
+              <button type="button" class="btn-pill-status download-action-btn" id="btn-status-clinic-mac" data-platform="clinicMac">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Dalam Persiapan</span>
+              </button>
+              <span class="platform-status-subtext">Coming Soon, paket rilis publik untuk macOS belum tersedia.</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="download-notice-editorial">
+          Jika Anda membutuhkan aplikasi skrining mata mandiri untuk penggunaan pribadi sekarang, silakan kunjungi halaman <a href="personal.html#unduh-personal" style="color: var(--color-primary); font-weight: 600;">VISIONA Personal</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SHARED FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <div class="footer-brand-title">
+            <img src="assets/images/visiona-logo-dark.png" alt="VISIONA Logo" style="width: 24px; height: 24px; object-fit: contain;">
+            <span>VISIONA</span>
+          </div>
+          <p class="footer-desc-text">
+            Vision Assessment &amp; Eye Health Screening System untuk edukasi dan skrining penglihatan pada lingkungan individu maupun klinik.
+          </p>
+          <p class="footer-creator-note">
+            Developed by <strong>Xodetech</strong> &middot; Creator: <strong>Zakky Mubaraq</strong>
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Halaman Utama</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Beranda VISIONA</a></li>
+            <li><a href="index.html#tentang">Tentang VISIONA</a></li>
+            <li><a href="index.html#perjalanan">Asal Usul &amp; Perjalanan</a></li>
+            <li><a href="index.html#visi-misi">Visi &amp; Misi</a></li>
+            <li><a href="index.html#filosofi">Filosofi &amp; Identitas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Aplikasi</h4>
+          <ul class="footer-links-list">
+            <li><a href="personal.html">VISIONA Personal</a></li>
+            <li><a href="clinic.html" class="is-active">VISIONA Clinic</a></li>
+            <li><a href="personal.html#unduh-personal">Unduh Personal</a></li>
+            <li><a href="#unduh-clinic">Status Rilis Clinic</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hukum &amp; Privasi</h4>
+          <ul class="footer-links-list">
+            <li><a href="privacy.html">Kebijakan Privasi</a></li>
+            <li><a href="terms.html">Syarat &amp; Ketentuan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div>
+          &copy; <span id="current-year">2026</span> <strong>VISIONA</strong>, Xodetech. Seluruh hak cipta dilindungi undang-undang.
+        </div>
+        <div>
+          Skrining digital tidak menggantikan pemeriksaan profesional oleh dokter spesialis mata.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Download Status Information Modal -->
+  <div id="download-modal" class="download-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="download-modal-card">
+      <div class="modal-badge-wrap">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h3 id="modal-title" class="modal-card-title">Status Distribusi VISIONA Clinic</h3>
+      <span class="modal-filename-tag" id="modal-filename-tag"></span>
+      <div class="modal-status-grid">
+        <div class="modal-status-row">
+          <span class="modal-status-label">Status Ketersediaan:</span>
+          <span class="modal-status-val text-muted" id="modal-local-status">Dalam Persiapan</span>
+        </div>
+        <div class="modal-status-row">
+          <span class="modal-status-label">Distribusi Publik:</span>
+          <span class="modal-status-val text-pending" id="modal-online-status">Dalam Persiapan</span>
+        </div>
+      </div>
+      <p id="modal-desc" class="modal-card-desc">Informasi status distribusi akan tampil di sini.</p>
+      <button type="button" id="modal-close-btn" class="btn-pill btn-pill-primary" style="width: 100%; justify-content: center;">
+        <span>Mengerti</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Clear initial reveal stagger delay once cards settle so hovering across boxes & border rules responds immediately
+    document.addEventListener('DOMContentLoaded', () => {
+      const hoverCards = document.querySelectorAll('.page-clinic .role-access-card, .page-clinic .step-item-card, .page-clinic .privacy-editorial-card, .page-clinic .download-platform-card');
+      const settleCard = (card) => {
+        if (card.classList.contains('is-hover-ready')) return;
+        card.style.setProperty('--reveal-delay', '0ms');
+        card.classList.add('is-hover-ready');
+      };
+
+      const mo = ('MutationObserver' in window)
+        ? new MutationObserver((records) => {
+            records.forEach((rec) => {
+              const card = rec.target;
+              if (card.classList.contains('is-revealed') && !card.classList.contains('is-hover-ready')) {
+                setTimeout(() => settleCard(card), 780);
+              }
+            });
+          })
+        : null;
+
+      hoverCards.forEach((card) => {
+        if (card.classList.contains('is-revealed')) {
+          setTimeout(() => settleCard(card), 780);
+        } else if (mo) {
+          mo.observe(card, { attributes: true, attributeFilter: ['class'] });
+        }
+        card.addEventListener('transitionend', (e) => {
+          if (e.target === card && e.propertyName === 'opacity' && card.classList.contains('is-revealed')) {
+            settleCard(card);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
